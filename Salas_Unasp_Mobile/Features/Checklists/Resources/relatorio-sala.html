@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório Mensal de Verificação de Sala - UNASP</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 8.5pt;
+            color: #1f2937;
+            background: #ffffff;
+            line-height: 1.15;
+        }
+
+        .page {
+            width: 194mm; /* Largura A4 menos margens (210 - 16) */
+            margin: 0 auto;
+            background: #ffffff;
+        }
+
+        /* Cabeçalho */
+        header {
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        .school-name {
+            font-size: 9pt;
+            font-weight: 600;
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 2px;
+        }
+
+        .report-title {
+            font-size: 14pt;
+            font-weight: 700;
+            color: #1e3a8a;
+            letter-spacing: -0.2px;
+        }
+
+        .meta-fields {
+            display: flex;
+            gap: 16px;
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .editable-field {
+            border-bottom: 1.5px dotted #1e3a8a;
+            padding: 0 8px;
+            min-width: 60px;
+            display: inline-block;
+            outline: none;
+            background: #f8fafc;
+            border-radius: 2px;
+            text-align: center;
+        }
+
+        .editable-field:hover, .editable-field:focus {
+            background: #f1f5f9;
+        }
+
+        /* Tabela Principal */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-bottom: 5px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            vertical-align: middle;
+            padding: 2px 1px;
+            height: 23px;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: white;
+            font-size: 7.5pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Larguras das Colunas (Total 100%) */
+        .col-equip { width: 7.5%; }       /* Monitor, Gabinete, Teclado, Mouse, Cabos (5x = 37.5%) */
+        .col-tv { width: 9.5%; }          /* TV */
+        .col-data { width: 9%; }          /* Data */
+        .col-obs { width: 17%; }          /* Observação do dia */
+        .col-nome { width: 15%; }         /* Nome de quem verificou */
+        .col-assinatura { width: 12%; }   /* Assinatura */
+
+        /* Quadrados de Marcação */
+        .box-single {
+            width: 12px;
+            height: 12px;
+            border: 1px solid #475569;
+            background: #fff;
+            border-radius: 1.5px;
+            margin: 0 auto;
+        }
+
+        /* Legenda */
+        .legend {
+            font-size: 7.5pt;
+            color: #4b5563;
+            margin-bottom: 8px;
+            text-align: left;
+            font-style: italic;
+        }
+
+        /* Observações Gerais */
+        .general-obs {
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 6px 10px;
+            background: #fff;
+        }
+
+        .general-obs-title {
+            font-weight: 600;
+            font-size: 8.5pt;
+            color: #1e3a8a;
+            margin-bottom: 3px;
+        }
+
+        .ruled-lines {
+            height: 52px;
+            background-image: linear-gradient(to bottom, transparent 16.5px, #e2e8f0 16.5px, #e2e8f0 17.5px);
+            background-size: 100% 17.3px;
+        }
+
+        /* Impressão */
+        @media print {
+            body {
+                background: none;
+            }
+            .editable-field {
+                background: transparent !important;
+                border-bottom: 1.5px solid #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <!-- Cabeçalho -->
+    <header>
+        <div class="school-name">Escola Básica UNASP</div>
+        <div class="header-main">
+            <div class="report-title">RELATÓRIO MENSAL DE VERIFICAÇÃO DE SALA</div>
+            <div class="meta-fields">
+                <div>Sala nº: <span class="editable-field" contenteditable="true">01</span></div>
+                <div>Mês/Ano: <span class="editable-field" contenteditable="true">11/2026</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tabela de Verificação -->
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-equip">Monitor</th>
+                    <th class="col-equip">Gabinete</th>
+                    <th class="col-equip">Teclado</th>
+                    <th class="col-equip">Mouse</th>
+                    <th class="col-equip">Cabos</th>
+                    <th class="col-tv">TV</th>
+                    <th class="col-data">Data</th>
+                    <th class="col-obs">Observação do dia</th>
+                    <th class="col-nome">Nome de quem verificou</th>
+                    <th class="col-assinatura">Assinatura</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 20 Linhas de Verificação -->
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td><div class="box-single"></div></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+        
+        <div class="legend">
+            Legenda: Marque <strong>✓</strong> para OK / <strong>X</strong> para problema / Escreva <strong>N/A</strong> caso não houver o equipamento.
+        </div>
+    </div>
+
+    <!-- Observações Gerais -->
+    <div class="general-obs">
+        <div class="general-obs-title">Observações gerais:</div>
+        <div class="ruled-lines"></div>
+    </div>
+</div>
+
+</body>
+</html>

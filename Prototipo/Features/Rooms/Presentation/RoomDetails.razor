@@ -1,0 +1,26 @@
+@page "/salas/{Id}"
+@inject ClassroomService Classrooms
+@inject NavigationManager Nav
+<PageTitle>Sala @room?.RoomNumber · UNASP</PageTitle>
+<header class="subbar"><button class="back" @onclick='()=>Nav.NavigateTo("/")'>←</button><span>FICHA DA SALA</span><button class="avatar small-avatar" @onclick='()=>Nav.NavigateTo("/configuracoes")'>⋯</button></header>
+<main class="page-wrap room-details-page">
+    @if(loading){<div class="loading-card">Abrindo ficha da sala…</div>}
+    else if(room is null){<div class="empty-card"><h3>Não foi possível abrir a sala</h3><p>@errorMessage</p><button class="button primary" @onclick='()=>Nav.NavigateTo("/")'>Voltar ao inventário</button></div>}
+    else{
+        <section class="detail-hero"><div class="detail-room-badge">@room.RoomNumber</div><div class="detail-hero-copy"><div class="eyebrow">SALA DE AULA · UNASP</div><h1>Sala @room.RoomNumber</h1><p>@room.ClassGroup</p></div><span class="detail-hero-glyph">⌂</span></section>
+        <div class="detail-actions"><button class="button primary" @onclick='()=>Nav.NavigateTo($"/salas/{room.Id}/editar")'>✎ <span>Trocar todos os dados</span></button><button class="button secondary checklist-disabled" disabled title="Disponível em uma versão futura">◷ Checklist indisponível</button></div>
+        <section class="detail-section"><div class="detail-section-head"><div><h2>Computador</h2><p>Identificação e especificações</p></div><span>▣</span></div><div class="detail-grid">
+            <DetailValue Label="Marca" Value="@room.Brand" /><DetailValue Label="Nº de série" Value="@room.SerialNumber" /><DetailValue Label="Etiqueta patrimonial" Value="@room.AssetTag" /><DetailValue Label="Endereço MAC" Value="@room.MacAddress" /><DetailValue Label="Nome do computador" Value="@room.ComputerName" /><DetailValue Label="Processador (CPU)" Value="@room.Cpu" /><DetailValue Label="Memória" Value="@room.Memory" /><DetailValue Label="Placa de vídeo (GPU)" Value="@room.Gpu" /><DetailValue Label="Armazenamento" Value="@room.Storage" /><DetailValue Label="Licença do Windows" Value="@room.WindowsLicense" /><DetailValue Label="Antivírus licenciado" Value="@room.Antivirus" />
+        </div></section>
+        <section class="detail-section"><div class="detail-section-head"><div><h2>Televisor</h2><p>Equipamento audiovisual</p></div><span>▱</span></div><div class="detail-grid"><DetailValue Label="Marca e modelo" Value="@room.Television" /></div></section>
+        <section class="detail-section"><div class="detail-section-head"><div><h2>Observações</h2><p>Anotações do ambiente</p></div><span>✎</span></div><p class="detail-observation">@(string.IsNullOrWhiteSpace(room.Observation)?"Nenhuma observação registrada.":room.Observation)</p></section>
+        <div class="last-updated">Última atualização · @room.UpdatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy 'às' HH:mm")</div>
+        <button class="archive-link" @onclick="()=>showArchive=true">Excluir cadastro da sala</button>
+    }
+</main>
+@if(showArchive&&room is not null){<div class="overlay" @onclick="()=>showArchive=false"><section class="sheet" @onclick:stopPropagation="true"><div class="sheet-handle"></div><div class="sheet-head"><div><div class="eyebrow">CONFIRMAR AÇÃO</div><h2>Excluir sala @room.RoomNumber?</h2></div><button class="close" @onclick="()=>showArchive=false">×</button></div><p class="archive-copy">O cadastro será removido desta demonstração.</p><div class="sheet-actions"><button class="button secondary" @onclick="()=>showArchive=false">Cancelar</button><button class="button danger-button" @onclick="Archive" disabled="@archiving">@(archiving?"Excluindo…":"Excluir sala")</button></div>@if(!string.IsNullOrWhiteSpace(errorMessage)){<p class="feedback error">@errorMessage</p>}</section></div>}
+@code{
+    [Parameter]public string Id{get;set;}="";Classroom? room;bool loading=true,showArchive,archiving;string? errorMessage;
+    protected override async Task OnParametersSetAsync(){try{room=await Classrooms.GetAsync(Id);}catch(Exception ex){errorMessage=ex.Message;}loading=false;}
+    async Task Archive(){archiving=true;try{await Classrooms.ArchiveAsync(Id);Nav.NavigateTo("/",true);}catch(Exception ex){errorMessage=ex.Message;}finally{archiving=false;showArchive=false;}}
+}

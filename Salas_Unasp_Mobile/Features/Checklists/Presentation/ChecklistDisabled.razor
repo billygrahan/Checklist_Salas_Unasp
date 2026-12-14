@@ -1,0 +1,5 @@
+@page "/checklist"
+@inject NavigationManager Nav
+<PageTitle>Checklist · UNASP</PageTitle>
+<header class="subbar"><button class="back" @onclick='()=>Nav.NavigateTo("/")'>←</button><span>CHECKLIST</span><span></span></header>
+<main class="page-wrap locked-page"><div class="locked-illustration"><div class="locked-ring">◷</div><span class="lock-pill">VERSÃO FUTURA</span></div><div class="eyebrow">MÓDULO EM PREPARAÇÃO</div><h1>O checklist vem depois.</h1><p>Nesta primeira versão, o app é dedicado ao mapeamento e à atualização do patrimônio de cada sala. Os checklists ficarão bloqueados até a próxima etapa.</p><button class="button primary full" @onclick='()=>Nav.NavigateTo("/")'>Voltar ao inventário <span>→</span></button></main>

@@ -1,0 +1,5 @@
+@using SalasUnasp.Mobile.Models
+@using SalasUnasp.Mobile.Services
+@inject LocalStore Store
+@inject SessionService Session
+<Router AppAssembly="typeof(Main).Assembly"><Found Context="routeData"><RouteView RouteData="routeData" DefaultLayout="typeof(Shared.MainLayout)" /></Found><NotFound><p>Página não encontrada.</p></NotFound></Router>

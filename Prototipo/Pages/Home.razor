@@ -1,0 +1,30 @@
+@page "/"
+@inject ClassroomService Classrooms
+@inject SessionService Session
+@inject NavigationManager Nav
+<PageTitle>Inventário de salas · UNASP</PageTitle>
+@if(!ready){<div class="boot"><span class="brand-mark">U</span><p>Abrindo inventário…</p></div>}
+else if(!Session.IsLoggedIn){<div class="boot">Redirecionando para entrar…</div>}
+else{
+<header class="topbar"><div class="brand-lockup"><span class="brand-mark small">U</span><div><b>UNASP</b><small>INVENTÁRIO DE SALAS</small></div></div><button class="avatar" @onclick='()=>Nav.NavigateTo("/perfil")'>@Initials</button></header>
+<main class="page-wrap inventory-home"><section class="welcome"><div><div class="eyebrow">CAMPUS UNASP</div><h1>Olá, @Session.UserName.Split(' ')[0].</h1><p>Um panorama do patrimônio em sala.</p></div><div class="welcome-icon">⌂</div></section>
+@if(!string.IsNullOrWhiteSpace(loadError)){<div class="empty-card state-card"><div class="empty-icon">☁</div><h3>Não foi possível carregar</h3><p>@loadError</p><button class="button primary" @onclick="Load">Tentar novamente</button></div>}
+else{
+<section class="inventory-summary"><div class="summary-number">@rooms.Count.ToString("00")</div><div><b>salas cadastradas</b><p>@(rooms.Count==0?"Seu inventário começa por aqui.":"Dados de demonstração carregados.")</p></div><span class="summary-symbol">▦</span></section>
+<div class="section-heading"><div><h2>Salas de aula</h2><p>Selecione para consultar ou editar os dados.</p></div><button class="icon-button add" @onclick='()=>Nav.NavigateTo("/salas/nova")' aria-label="Cadastrar sala">＋</button></div>
+<div class="search-wrap"><span>⌕</span><input class="search-field" placeholder="Buscar sala, turma ou computador" @bind="query" @bind:event="oninput"/><button class="clear-search" @onclick="ClearSearch" style="display:@(string.IsNullOrWhiteSpace(query)?"none":"grid")">×</button></div>
+@if(rooms.Count==0){<div class="empty-card"><div class="empty-icon">▦</div><h3>Nenhuma sala cadastrada</h3><p>Cadastre a primeira sala no inventário.</p><button class="button primary" @onclick='()=>Nav.NavigateTo("/salas/nova")'>Cadastrar primeira sala</button></div>}
+else if(filtered.Count==0){<div class="empty-card"><h3>Nenhum resultado</h3><p>Tente outro número ou turma.</p></div>}
+else{<div class="room-list inventory-list">@foreach(var room in filtered){<article class="inventory-card"><button class="inventory-main" @onclick='()=>Nav.NavigateTo($"/salas/{room.Id}")'><span class="room-number">@room.RoomNumber</span><span class="inventory-copy"><b>Sala @room.RoomNumber</b><small>@room.ClassGroup</small><span class="computer-label">@(!string.IsNullOrWhiteSpace(room.ComputerName)?room.ComputerName:"Computador sem identificação")</span></span><span class="chevron">›</span></button><div class="inventory-meta"><span>@(string.IsNullOrWhiteSpace(room.Brand)?"Marca não informada":room.Brand)</span><span>@(string.IsNullOrWhiteSpace(room.AssetTag)?"Sem etiqueta":$"Etiqueta {room.AssetTag}")<button class="checklist-lock" disabled title="Checklist disponível em uma versão futura">◷ Checklist</button></span></div></article>}</div>}
+}
+<div class="tip-card"><span class="tip-symbol">✓</span><div><b>Inventário centralizado</b><p>Alterações demonstrativas ficam em memória enquanto o app está aberto.</p></div></div></main>
+<nav class="bottom-nav"><button class="active"><span>▦</span>Inventário</button><button @onclick='()=>Nav.NavigateTo("/configuracoes")'><span>⚙</span>Configurações</button><button @onclick='()=>Nav.NavigateTo("/perfil")'><span>●</span>Perfil</button></nav>
+}
+@code{
+ bool ready; string query=""; string? loadError; List<Classroom> rooms=[];
+ List<Classroom> filtered=>rooms.Where(x=>string.IsNullOrWhiteSpace(query)||$"{x.RoomNumber} {x.ClassGroup} {x.ComputerName} {x.Brand} {x.AssetTag}".Contains(query,StringComparison.OrdinalIgnoreCase)).ToList();
+ string Initials=>string.Join("",Session.UserName.Split(' ',StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x=>x[0])).ToUpperInvariant();
+ protected override async Task OnInitializedAsync(){await Session.RestoreAsync();ready=true;if(!Session.IsLoggedIn)Nav.NavigateTo("/login",true);else await Load();}
+ async Task Load(){try{loadError=null;rooms=(await Classrooms.ListAsync()).ToList();}catch(Exception ex){loadError=ex.Message;}}
+ void ClearSearch()=>query="";
+}

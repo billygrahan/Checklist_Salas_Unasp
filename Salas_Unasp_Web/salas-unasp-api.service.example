@@ -1,0 +1,19 @@
+[Unit]
+Description=Salas UNASP API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=billygrahan
+WorkingDirectory=/home/billygrahan/Documentos/Checklist_Salas_Unasp/Salas_Unasp_Web/publish
+EnvironmentFile=/etc/salas-unasp-api.env
+StateDirectory=salas-unasp
+ExecStart=/usr/bin/dotnet /home/billygrahan/Documentos/Checklist_Salas_Unasp/Salas_Unasp_Web/publish/SalasUnasp.Api.dll
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

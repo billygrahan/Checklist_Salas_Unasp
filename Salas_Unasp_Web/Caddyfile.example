@@ -1,0 +1,5 @@
+# Troque o hostname pelo domínio/DDNS apontado para seu IP público.
+api.seu-dominio.example {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:5000
+}

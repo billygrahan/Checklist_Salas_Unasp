@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SalasUnasp.Application/SalasUnasp.Application.csproj" />
+    <Project Path="src/SalasUnasp.Domain/SalasUnasp.Domain.csproj" />
+    <Project Path="src/SalasUnasp.Infrastructure/SalasUnasp.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="SalasUnasp.Api.csproj" />
+</Solution>

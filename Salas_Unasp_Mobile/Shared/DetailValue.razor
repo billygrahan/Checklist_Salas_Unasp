@@ -1,0 +1,2 @@
+<div class="detail-value"><span>@Label</span><b>@(string.IsNullOrWhiteSpace(Value)?"Não informado":Value)</b></div>
+@code{[Parameter]public string Label{get;set;}="";[Parameter]public string? Value{get;set;}}

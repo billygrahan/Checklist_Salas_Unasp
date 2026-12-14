@@ -1,0 +1,11 @@
+@page "/cadastro"
+@inject AuthApiClient Auth
+@inject SessionService Session
+@inject NavigationManager Nav
+<PageTitle>Criar conta · UNASP</PageTitle>
+<main class="login-screen"><div class="login-card"><span class="brand-mark">U</span><div class="eyebrow">ACESSO DA EQUIPE</div><h1>Criar sua<br/>conta.</h1><p>Contas de colaboradores usam o mesmo nível de acesso. Para a demonstração, use o convite UNASP2026.</p><EditForm Model="form" OnValidSubmit="RegisterAccount"><label>Nome de usuário</label><InputText class="field" @bind-Value="form.Name" autocomplete="username"/><label>Senha (mínimo 8 caracteres)</label><InputText class="field" type="password" @bind-Value="form.Password" autocomplete="new-password"/><label>Confirmar senha</label><InputText class="field" type="password" @bind-Value="form.ConfirmPassword" autocomplete="new-password"/><label>Código de convite</label><InputText class="field" type="password" @bind-Value="form.InviteCode"/><label>Modo do protótipo</label><input class="field" value="Backend demonstrativo no aparelho" disabled/><button class="button primary full" type="submit" disabled="@busy">@(busy?"Criando conta…":"Criar conta") <span>→</span></button>@if(!string.IsNullOrWhiteSpace(error)){<p class="feedback error">@error</p>}<button type="button" class="button secondary full" @onclick='()=>Nav.NavigateTo("/login")'>Voltar para entrar</button></EditForm></div><div class="login-foot">Inventário escolar · Campus UNASP</div></main>
+@code {
+ RegisterForm form=new(); bool busy; string? error;
+ async Task RegisterAccount(){error=null;if(form.Password.Length<8){error="A senha precisa ter ao menos 8 caracteres.";return;}if(form.Password!=form.ConfirmPassword){error="As senhas não coincidem.";return;}busy=true;try{await Auth.RegisterAsync(form.Name,form.Password,form.InviteCode);await Session.RestoreAsync();Nav.NavigateTo("/",true);}catch(Exception ex){error=ex.Message;}finally{busy=false;}}
+ sealed class RegisterForm{public string Name{get;set;}="";public string Password{get;set;}="";public string ConfirmPassword{get;set;}="";public string InviteCode{get;set;}="";}
+}

@@ -1,0 +1,21 @@
+# Credenciais e configurações locais. Não enviar ao GitHub.
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Arquivos de credenciais e assinatura Android.
+google-credentials*.json
+service-account*.json
+*service-account*.json
+*.jks
+*.keystore
+*.p12
+
+# Diretórios privados de configuração.
+/secrets/
+/credentials/
+
+# Saídas locais do .NET.
+bin/
+obj/

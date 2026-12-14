@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>a2c3b96d-e626-40b2-bfcc-924b05200d61</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="src/**/*.cs" />
+    <ProjectReference Include="src/SalasUnasp.Application/SalasUnasp.Application.csproj" />
+    <ProjectReference Include="src/SalasUnasp.Domain/SalasUnasp.Domain.csproj" />
+    <ProjectReference Include="src/SalasUnasp.Infrastructure/SalasUnasp.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
+</Project>

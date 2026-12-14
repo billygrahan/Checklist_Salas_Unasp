@@ -1,0 +1,25 @@
+@page "/salas/nova"
+@page "/salas/{Id}/editar"
+@inject ClassroomService Classrooms
+@inject NavigationManager Nav
+<PageTitle>@(isNew?"Nova sala":"Substituir dados da sala") · UNASP</PageTitle>
+<header class="subbar"><button class="back" @onclick="Back">←</button><span>@(isNew?"NOVA SALA":"ATUALIZAR CADASTRO")</span><span></span></header>
+<main class="page-wrap room-form-page">
+    <div class="check-title"><div class="eyebrow">INVENTÁRIO ESCOLAR</div><h1>@(isNew?"Cadastrar sala":"Trocar dados da sala")</h1><p>@(isNew?"Preencha os dados que identificam o ambiente e seus equipamentos.":$"Atualizando todos os dados da sala {form.RoomNumber}.")</p></div>
+    @if(!string.IsNullOrWhiteSpace(loadError)){<div class="feedback error">@loadError</div>}
+    @if(!loading){
+    <EditForm Model="form" OnValidSubmit="Save">
+        <section class="form-section"><div class="form-section-title"><span class="form-section-icon">⌂</span><div><h2>Identificação da sala</h2><p>Informações do ambiente escolar</p></div></div><div class="form-grid"><label class="form-field"><span>Número da sala <em>Obrigatório</em></span><InputText @bind-Value="form.RoomNumber" placeholder="Ex.: 1" inputmode="numeric" /></label><label class="form-field"><span>Turma <em>Obrigatório</em></span><InputText @bind-Value="form.ClassGroup" placeholder="Ex.: 1º ano A" /></label></div></section>
+        <section class="form-section"><div class="form-section-title"><span class="form-section-icon">▣</span><div><h2>Computador</h2><p>Identificação e componentes</p></div></div><div class="form-grid"><label class="form-field"><span>Marca</span><InputText @bind-Value="form.Brand" placeholder="Ex.: Dell, Positivo" /></label><label class="form-field"><span>Nº de série</span><InputText @bind-Value="form.SerialNumber" placeholder="Ex.: GJSHBDZ12" /></label><label class="form-field"><span>Etiqueta patrimonial</span><InputText @bind-Value="form.AssetTag" placeholder="Ex.: 12892" /></label><label class="form-field"><span>Endereço MAC</span><InputText @bind-Value="form.MacAddress" placeholder="Ex.: A4-1F-72-FB-3F-EE" /></label><label class="form-field full-field"><span>Nome do computador</span><InputText @bind-Value="form.ComputerName" placeholder="Ex.: UCB-UEC-EBSL-04" /></label><label class="form-field full-field"><span>Processador (CPU)</span><InputText @bind-Value="form.Cpu" placeholder="Ex.: Intel Core i5-4570 3.20GHz" /></label><label class="form-field"><span>Memória</span><InputText @bind-Value="form.Memory" placeholder="Ex.: 4 GB DDR3" /></label><label class="form-field"><span>Placa de vídeo (GPU)</span><InputText @bind-Value="form.Gpu" placeholder="Ex.: NVIDIA GeForce 210" /></label><label class="form-field"><span>Armazenamento</span><InputText @bind-Value="form.Storage" placeholder="Ex.: 224 GB" /></label><label class="form-field"><span>Licença do Windows</span><InputText @bind-Value="form.WindowsLicense" placeholder="Ex.: Windows 10 Pro" /></label><label class="form-field full-field"><span>Antivírus licenciado</span><InputText @bind-Value="form.Antivirus" placeholder="Ex.: Kaspersky" /></label></div></section>
+        <section class="form-section"><div class="form-section-title"><span class="form-section-icon">▱</span><div><h2>Televisor</h2><p>Marca e modelo instalados</p></div></div><label class="form-field"><span>Televisor</span><InputText @bind-Value="form.Television" placeholder="Ex.: LG · modelo 43LM6300" /></label></section>
+        <section class="form-section"><div class="form-section-title"><span class="form-section-icon">✎</span><div><h2>Observações</h2><p>Outros detalhes importantes da sala</p></div></div><label class="form-field"><span>Observação</span><InputTextArea @bind-Value="form.Observation" rows="4" placeholder="Escreva informações complementares..." /></label></section>
+        <div class="form-submit"><div class="helper">@(isNew?"O registro será salvo no banco de dados da escola.":"Salvar substituirá o conjunto de dados desta sala.")</div><button class="button primary full" type="submit" disabled="saving">@(saving?"Salvando…":isNew?"Cadastrar sala":"Substituir todos os dados") <span>→</span></button></div>
+    </EditForm>
+    }
+</main>
+@code{
+    [Parameter] public string? Id{get;set;} Classroom form=new();bool loading=true,saving;string? loadError;bool isNew=>string.IsNullOrWhiteSpace(Id);
+    protected override async Task OnParametersSetAsync(){if(!isNew)try{var loaded=await Classrooms.GetAsync(Id!);if(loaded is null)loadError="Essa sala não foi encontrada no servidor.";else form=loaded;}catch(Exception ex){loadError=ex.Message;}loading=false;}
+    async Task Save(){saving=true;loadError=null;try{await Classrooms.SaveAsync(form);Nav.NavigateTo($"/salas/{form.Id}",true);}catch(Exception ex){loadError=ex.Message;}finally{saving=false;}}
+    void Back()=>Nav.NavigateTo(isNew?"/":$"/salas/{Id}");
+}
